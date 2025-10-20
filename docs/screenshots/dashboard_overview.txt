@@ -1,0 +1,2 @@
+Dashboard Overview Screenshot
+Shows the main dashboard with hero section, feature cards, and navigation

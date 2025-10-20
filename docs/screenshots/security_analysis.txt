@@ -1,0 +1,2 @@
+Security Analysis Page Screenshot
+Shows the interactive security analysis form with input fields and examples

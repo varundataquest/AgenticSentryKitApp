@@ -1,0 +1,2 @@
+Security Check Examples Screenshot
+Shows the examples page with different security check scenarios

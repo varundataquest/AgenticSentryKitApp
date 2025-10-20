@@ -4,6 +4,15 @@
 
 AgenticSentryKit is a comprehensive security and reliability runtime for modern AI agents. It provides deterministic checks for goal drift, hallucination, context poisoning, tool misuse, and data leaks across multiple frameworks including OpenAI Agents, LangChain, AutoGen, CrewAI, and AWS Strands.
 
+## 🖼️ Screenshots
+
+See the AgenticSentryKit web application in action:
+
+- **[Dashboard Overview](docs/screenshots/dashboard_overview.png)** - Main interface with feature cards and navigation
+- **[Security Analysis](docs/screenshots/security_analysis.png)** - Interactive form for testing AI agents
+- **[Examples Page](docs/screenshots/examples_page.png)** - Sample security scenarios and vulnerabilities
+- **[Benchmark Results](docs/screenshots/benchmark_results.png)** - Comprehensive testing results and metrics
+
 ## 🚀 Try in 60 Seconds
 
 ```bash
@@ -11,6 +20,19 @@ pip install agentic-sentrykit
 ask init
 ask run -c policy.yaml -i examples/run_sample.json -o out/ --format html
 open out/report.html
+```
+
+### 🌐 Web Interface
+
+For a more user-friendly experience, use the web interface:
+
+```bash
+# Clone and run the web application
+git clone https://github.com/varundataquest/AgenticSentryKitApp.git
+cd AgenticSentryKitApp
+pip install -r requirements.txt
+python web_ui/app.py
+# Open http://localhost:5001 in your browser
 ```
 
 ## ✨ Key Features

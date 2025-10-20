@@ -1,0 +1,2 @@
+Benchmark Testing Results Screenshot
+Shows the benchmark testing page with results table and statistics
