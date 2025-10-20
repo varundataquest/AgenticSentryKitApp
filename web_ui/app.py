@@ -174,18 +174,42 @@ def upload():
 @app.route('/benchmark')
 def benchmark():
     """Benchmark testing page"""
+    # Load existing benchmark results if they exist
+    benchmark_data = []
     try:
+        results_file = Path("benchmark_results/benchmark_results.json")
+        if results_file.exists():
+            with open(results_file, "r") as f:
+                benchmark_data = json.load(f)
+    except Exception as e:
+        print(f"Could not load benchmark results: {e}")
+    
+    return render_template('benchmark.html', results=benchmark_data)
+
+@app.route('/run_benchmark', methods=['POST'])
+def run_benchmark():
+    """Run benchmark suite"""
+    try:
+        suite = request.form.get('suite', 'core')
+        
+        # Create results directory if it doesn't exist
+        results_dir = Path("benchmark_results")
+        results_dir.mkdir(exist_ok=True)
+        
         # Run benchmark suite
-        results = run_benchmark_suite("core", "benchmark_results")
+        results = run_benchmark_suite(suite, results_dir)
         
-        # Load benchmark results
-        with open("benchmark_results/benchmark_results.json", "r") as f:
-            benchmark_data = json.load(f)
+        # Save results
+        results_file = results_dir / "benchmark_results.json"
+        with open(results_file, "w") as f:
+            json.dump([r.to_dict() for r in results], f, indent=2)
         
-        return render_template('benchmark.html', results=benchmark_data)
+        flash(f'Benchmark suite "{suite}" completed successfully!', 'success')
+        return redirect(url_for('benchmark'))
+        
     except Exception as e:
         flash(f'Error running benchmarks: {str(e)}', 'error')
-        return render_template('benchmark.html', results=[])
+        return redirect(url_for('benchmark'))
 
 @app.route('/results/<result_id>')
 def results(result_id):
